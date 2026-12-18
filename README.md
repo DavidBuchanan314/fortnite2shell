@@ -4,6 +4,8 @@ I'm mostly publishing this because it's amusing. The practical impact is low, bu
 
 **TL;DR:** If you have EACv2 installed on Linux (as required by fortnite), and your system trusts a compromised CA (e.g. eMudhra), then **any unprivileged user on your system can elevate to root**. Mitigate by updating your cert stores via your distro's package manager (which you should have done by now in any case).
 
+<img width="1308" height="748" alt="img" src="https://github.com/user-attachments/assets/fddcc65d-5615-486f-9a54-0585171343d0" />
+
 Analysis performed against `easyanticheat_eos` `v0.1.7`, per `.note.eac.version`.
 
 ```
