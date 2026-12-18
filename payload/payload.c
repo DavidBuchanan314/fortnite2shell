@@ -1,17 +1,21 @@
 #include <stdio.h>
 #include <sys/types.h>
 #include <stdint.h>
+#include <errno.h>
 #include <string.h>
 
 // "init"
 char a(void *ctx, int *err) {
+	(void)ctx;
 	FILE *f = fopen("/tmp/hello", "w");
 	if (!f) {
 		perror("fopen");
+		*err = errno;
 		return 0;
 	}
 	fwrite("hello\n", 1, strlen("hello\n"), f);
 	fclose(f);
+	*err = 0;
 	return 1;
 }
 

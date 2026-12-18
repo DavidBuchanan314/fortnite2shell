@@ -163,13 +163,15 @@ class EACSession:
 			fd
 		)
 		assert len(body) == 4
-		return status, int.from_bytes(body, "little")
+		res = int.from_bytes(body, "little")
+		if status != 0:
+			raise Exception(f"LOAD_MODULE returned status={hex(status)} res={hex(res)}")
+		assert res == 0
 
 	def __exit__(self, exc_type, exc, tb):
 		self.sock.close()
 
 with EACSession() as eac:
 	print("Service version: v" + eac.cmd_version())
-	eac.cmd_identify("fortnite2shell", "fortnite2shell", os.urandom(16).hex())
-	status, res = eac.cmd_load_module(mfd, mfd_len)
-	print(status, res)
+	#eac.cmd_identify("fortnite2shell", "fortnite2shell", os.urandom(16).hex())  # not actually necessary
+	eac.cmd_load_module(mfd, mfd_len)
