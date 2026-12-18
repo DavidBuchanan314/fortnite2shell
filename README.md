@@ -15,7 +15,7 @@ cd3e377de890605bc46a3b5c3f30df65a1c0b460b6158534760443b3513dca73  /usr/local/bin
 
 The Linux EACv2 systemd service (`easyanticheat_eos.service`) runs as root. The service does very little, until a game starts up and sends it a signed `.so` module over a unix socket. This `.so` is where the bulk of the anti-cheat logic lives, including [eac-ebpf](https://github.com/EpicGames/eac-ebpf).
 
-The code-signing leaf certificate must have `C=US` and `CN=` one of `EasyAntiCheat Oy`, `Epic Games Inc.`, `Epic Games, Inc`, `Epic Games, Inc.`, `Epic Games Inc.`, plus the code-signing EKU bit.
+The code-signing leaf certificate must have `C=US` and `CN=` one of `EasyAntiCheat Oy`, `Epic Games Inc.`, `Epic Games, Inc`, `Epic Games, Inc.`, `Epic Games Inc`, plus the code-signing EKU bit.
 
 The leaf cert can chain to *any* root in your system's trust store, since verification is performed with `X509_PURPOSE_ANY` (i.e. the intermediates and root don't even have to be code-signing CAs!)
 
