@@ -9,20 +9,17 @@
 
 #include "eac.h"
 
-// "init"
-char a(void *ctx, int *err) {
+char eac_module_init(void *ctx, int *err) {
 	(void)ctx;
 	*err = 0;
 	return 1; // success
 }
 
-// "shutdown" (called before module unload)
-void b(void) {
+void eac_module_shutdown(void) {
 	// nop
 }
 
-// "send message"
-void c(struct eac_msg *msg, pid_t pid, int flags_maybe, uint32_t magic_idk) {
+void eac_module_msg(struct eac_msg_hdr *msg, pid_t pid, int flags_maybe, uint32_t magic_idk) {
 	(void)pid;
 	(void)flags_maybe;
 	(void)magic_idk;
