@@ -8,7 +8,6 @@ import select
 import termios
 import tty
 import signal
-import atexit
 from enum import IntEnum
 from cryptography import x509
 from cryptography.hazmat.primitives import hashes, serialization
