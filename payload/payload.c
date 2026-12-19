@@ -9,7 +9,7 @@
 
 #include "eac.h"
 
-char eac_module_init(void *ctx, int *err) {
+char eac_module_init(struct eac_init_ctx *ctx, int *err) {
 	(void)ctx;
 	*err = 0;
 	return 1; // success
